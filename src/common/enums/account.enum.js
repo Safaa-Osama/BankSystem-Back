@@ -1,7 +1,5 @@
-
-
-
 export const statusEnum = {
-    active:"active",
-    inactive:"block"
+    active: "active",
+    frozen: "frozen",
+    closed: "closed"
 }

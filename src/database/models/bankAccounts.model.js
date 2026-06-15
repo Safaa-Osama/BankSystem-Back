@@ -11,7 +11,7 @@ const bankAccontschema = new mongoose.Schema(
         status: {
             type: String,
             enum: Object.values(statusEnum),
-            default: statusEnum.block
+            default: statusEnum.active
         },
 
         balance: {

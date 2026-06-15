@@ -1,7 +1,6 @@
 import mongoose from "mongoose";
-import { statusEnum } from "../../common/enums/account.enum.js";
-import { status2Enum } from "../../common/enums/transaction.enum.js";
-import { v4 as uuidv4 } from 'uuid'
+import { status2Enum, typeEnum } from "../../common/enums/transaction.enum.js";
+import { v4 as uuidv4 } from 'uuid';
 
 const transactionschema = new mongoose.Schema(
     {
@@ -14,28 +13,47 @@ const transactionschema = new mongoose.Schema(
         status: {
             type: String,
             enum: Object.values(status2Enum),
-            default: status2Enum.bending
+            default: status2Enum.acceptable
         },
 
-        balance: {
+        type: {
+            type: String,
+            enum: Object.values(typeEnum),
+            required: true
+        },
+
+        amount: {
             type: Number,
             required: true,
+            min: [0.01, "Amount must be > 0"]
+        },
+
+        balanceBefore: {
+            type: Number,
+            required: true
+        },
+
+        balanceAfter: {
+            type: Number,
+            required: true
         },
 
         accountNum: {
             type: String,
             required: true,
-            unique: true,
-            trim: true,
+            trim: true
+        },
+
+        relatedAccountNum: {
+            type: String,
+            trim: true
         },
 
         userId: {
             type: String,
-            unique: true,
-            default: uuidv4,
             required: true,
-            ref: "user",
-        },
+            ref: "user"
+        }
     },
     { timestamps: true }
 );
@@ -43,4 +61,4 @@ const transactionschema = new mongoose.Schema(
 const transactionModel =
     mongoose.models.transaction || mongoose.model("transaction", transactionschema);
 
-export default transactionModel;
+export default transactionModel;

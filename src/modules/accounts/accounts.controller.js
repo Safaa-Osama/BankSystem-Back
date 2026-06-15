@@ -1,10 +1,11 @@
 import { Router } from "express";
-import * as AS from "./accounts.service.js"
-import { validation } from "../../common/middlewares/validation.js";
+import * as AS from "./accounts.service.js";
+import { authontication } from "../../common/middlewares/authontication.js";
 
 const accountsRouter = Router({mergeParams: true});
 
-accountsRouter.post("/get-info", AS.getInfo)  
+accountsRouter.get("/account", authontication, AS.getMyAccountInfo);
 
-export default accountsRouter
+export default accountsRouter;
+
 

@@ -5,8 +5,9 @@ import { signInSchema, signUpSchema } from "./auth.validation.js";
 
 const authRouter = Router();
 
-authRouter.post("/sign-up",validation(signUpSchema), AS.signUp)
-authRouter.post("/sign-in", validation(signInSchema), AS.signIn)
+authRouter.post("/register", validation(signUpSchema), AS.signUp)
+authRouter.post("/login", validation(signInSchema), AS.signIn)
+
 
 
 export default authRouter
